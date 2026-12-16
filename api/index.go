@@ -5,6 +5,7 @@ package handler
 import (
 	"context"
 	"errors"
+	"io"
 	"log"
 	"net/http"
 	"os"
@@ -22,8 +23,9 @@ func Handler(w http.ResponseWriter, r *http.Request) {
 	h, err := load()
 	if err != nil {
 		log.Printf("cannot start: %v", err)
-		http.Error(w, `{"error":{"code":"unavailable","message":"the database is not reachable"}}`,
-			http.StatusServiceUnavailable)
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusServiceUnavailable)
+		io.WriteString(w, `{"error":{"code":"unavailable","message":"the database is not reachable"}}`+"\n")
 		return
 	}
 	h.ServeHTTP(w, r)

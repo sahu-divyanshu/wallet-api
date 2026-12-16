@@ -2,6 +2,8 @@
 
 A small wallet service in Go. Accounts hold a balance in paise, and money moves between them.
 
+Live: https://wallet-api-murex.vercel.app (the page lists the endpoints)
+
 ## Run it
 
 ```sh
@@ -20,7 +22,7 @@ DATABASE_URL=postgres://postgres:wallet@localhost:54329/postgres go run ./cmd/se
 ## Try it
 
 ```sh
-URL=http://localhost:8080
+URL=http://localhost:8080   # or https://wallet-api-murex.vercel.app
 
 curl -X POST $URL/accounts        # run twice, and copy the two ids
 A=acc_...
